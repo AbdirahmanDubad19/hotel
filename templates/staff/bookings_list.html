@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Bookings</title>
+  </head>
+  <body style="font-family: system-ui; padding: 20px; max-width: 900px; margin: 0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <h1 style="margin:0;">Bookings</h1>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/staff/" style="padding:8px 10px; border:1px solid #ddd; border-radius:10px; text-decoration:none;">Dashboard</a>
+        <a href="/staff/bookings/new/" style="padding:8px 10px; border:1px solid #ddd; border-radius:10px; text-decoration:none;">New Booking</a>
+        <a href="/staff/logout/" style="padding:8px 10px; border:1px solid #ddd; border-radius:10px; text-decoration:none;">Logout</a>
+      </div>
+    </div>
+
+    <form method="get" style="margin:16px 0; display:flex; gap:10px; flex-wrap:wrap;">
+      <input name="q" value="{{ q }}" placeholder="Search guest or room…" style="flex:1; min-width:220px; padding:10px; border:1px solid #ddd; border-radius:10px;"/>
+      <button type="submit" style="padding:10px 12px; border:1px solid #ddd; border-radius:10px;">Search</button>
+    </form>
+
+    {% for b in bookings %}
+      <div style="border:1px solid #eee; border-radius:12px; padding:12px; margin:10px 0;">
+        <strong>Room {{ b.room.number }}</strong> — {{ b.guest.full_name }}<br/>
+        <span style="color:#666;">{{ b.check_in }} → {{ b.check_out }} | {{ b.status }} | {{ b.payment_status }}</span>
+      </div>
+    {% empty %}
+      <div style="border:1px solid #eee; border-radius:12px; padding:12px;">No bookings yet.</div>
+    {% endfor %}
+  </body>
+</html>

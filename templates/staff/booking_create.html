@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>New Booking</title>
+  </head>
+  <body style="font-family: system-ui; padding: 20px; max-width: 700px; margin: 0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <h1 style="margin:0;">New Booking</h1>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/staff/" style="padding:8px 10px; border:1px solid #ddd; border-radius:10px; text-decoration:none;">Back</a>
+        <a href="/staff/logout/" style="padding:8px 10px; border:1px solid #ddd; border-radius:10px; text-decoration:none;">Logout</a>
+      </div>
+    </div>
+
+    <form method="post" style="margin-top:16px; border:1px solid #eee; border-radius:12px; padding:16px;">
+      {% csrf_token %}
+
+      <div style="margin-bottom:12px;">
+        <label>Room</label><br/>
+        {{ form.room }}
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label>Guest full name</label><br/>
+        {{ form.full_name }}
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label>Phone</label><br/>
+        {{ form.phone }}
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:220px; margin-bottom:12px;">
+          <label>Check-in</label><br/>
+          {{ form.check_in }}
+        </div>
+        <div style="flex:1; min-width:220px; margin-bottom:12px;">
+          <label>Check-out</label><br/>
+          {{ form.check_out }}
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:220px; margin-bottom:12px;">
+          <label>Source</label><br/>
+          {{ form.source }}
+        </div>
+        <div style="flex:1; min-width:220px; margin-bottom:12px;">
+          <label>Payment status</label><br/>
+          {{ form.payment_status }}
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label>Internal note (optional)</label><br/>
+        {{ form.internal_note }}
+      </div>
+
+      <button type="submit" style="padding:10px 12px; border:1px solid #ddd; border-radius:10px;">
+        Create booking
+      </button>
+
+      {% if form.errors %}
+        <div style="margin-top:12px; color:#b00020;">{{ form.errors }}</div>
+      {% endif %}
+    </form>
+  </body>
+</html>
